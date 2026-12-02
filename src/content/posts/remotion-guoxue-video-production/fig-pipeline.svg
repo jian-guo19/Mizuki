@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 636" width="680" height="636" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto">
+      <path d="M0,0.6 L8,4 L0,7.4 Z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <rect width="680" height="636" fill="#FFFFFF"/>
+
+  <text x="24" y="34" font-size="17" font-weight="500" fill="#0F172A">竖屏视频制作链路：五层各管一件事，坑从不落在同一层</text>
+  <text x="24" y="56" font-size="11.5" fill="#64748B">每一层产出一类文件；判断错层，就会把参数改在没用的地方</text>
+
+  <!-- 第一层：文字 -->
+  <rect x="24" y="72" width="632" height="72" rx="10" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.2"/>
+  <text x="38" y="102" font-size="12.5" font-weight="500" fill="#92400E">文字层</text>
+  <text x="38" y="120" font-size="10.5" fill="#B45309">只出稿，不出片</text>
+  <rect x="118" y="86" width="268" height="44" rx="7" fill="#FFFFFF" stroke="#FED7AA" stroke-width="1.2"/>
+  <text x="130" y="104" font-size="12.5" font-weight="500" fill="#92400E">① 选题与旁白稿</text>
+  <text x="130" y="120" font-size="11" fill="#78350F">四类消耗 → 收回到行动与边界</text>
+  <rect x="400" y="86" width="244" height="44" rx="7" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.2"/>
+  <text x="412" y="104" font-size="11" fill="#92400E">不碰音视频</text>
+  <text x="412" y="119" font-size="11" fill="#92400E">写错只影响内容，不影响渲染</text>
+  <line x1="256" y1="144" x2="256" y2="164" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- 第二层：声音 -->
+  <rect x="24" y="166" width="632" height="72" rx="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="38" y="196" font-size="12.5" font-weight="500" fill="#1E3A8A">声音层</text>
+  <text x="38" y="214" font-size="10.5" fill="#2563EB">音频 + 时间码</text>
+  <rect x="118" y="180" width="268" height="44" rx="7" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="130" y="198" font-size="12.5" font-weight="500" fill="#1E3A8A">② edge-tts 云剑男声</text>
+  <text x="130" y="214" font-size="11" fill="#1E40AF">YunjianNeural · 语速 -5% · 283.9 秒</text>
+  <rect x="400" y="180" width="244" height="44" rx="7" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="412" y="198" font-size="11" fill="#92400E">改一次配音</text>
+  <text x="412" y="213" font-size="11" fill="#92400E">整份 SRT 时间码都要重算</text>
+  <line x1="256" y1="238" x2="256" y2="258" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- 第三层：画面 -->
+  <rect x="24" y="260" width="632" height="126" rx="10" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.2"/>
+  <text x="38" y="290" font-size="12.5" font-weight="500" fill="#4C1D95">画面层</text>
+  <text x="38" y="308" font-size="10.5" fill="#6D28D9">背景 + 笔记页</text>
+  <rect x="118" y="272" width="268" height="102" rx="7" fill="#FFFFFF" stroke="#DDD6FE" stroke-width="1.2"/>
+  <text x="130" y="292" font-size="12.5" font-weight="500" fill="#4C1D95">③ 背景图 + 楷体竖排页</text>
+  <text x="130" y="312" font-size="11" fill="#5B21B6">背景里不写字，字画在页面上</text>
+  <text x="130" y="332" font-size="11" fill="#5B21B6">每个字按固定行列坐标落点</text>
+  <text x="130" y="352" font-size="11" fill="#5B21B6">翻页起点 = 字符边界映射到时间码</text>
+  <rect x="400" y="272" width="244" height="48" rx="7" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="412" y="292" font-size="11" font-weight="500" fill="#B91C1C">坑① 用 540×960 中转再放大</text>
+  <text x="412" y="308" font-size="11" fill="#B91C1C">像素变多，细节没变，字边发糊</text>
+  <rect x="400" y="326" width="244" height="48" rx="7" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="412" y="346" font-size="11" font-weight="500" fill="#B91C1C">坑③ 字体 / 索引 / 分页</text>
+  <text x="412" y="362" font-size="11" fill="#B91C1C">三个独立问题，加字号修不了</text>
+  <line x1="256" y1="386" x2="256" y2="406" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- 第四层：渲染 -->
+  <rect x="24" y="408" width="632" height="72" rx="10" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2"/>
+  <text x="38" y="438" font-size="12.5" font-weight="500" fill="#14532D">渲染层</text>
+  <text x="38" y="456" font-size="10.5" fill="#15803D">时间轴 → 文件</text>
+  <rect x="118" y="422" width="268" height="44" rx="7" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="1.2"/>
+  <text x="130" y="440" font-size="12.5" font-weight="500" fill="#14532D">④ Remotion 时间轴与渲染</text>
+  <text x="130" y="456" font-size="11" fill="#166534">总帧数 ÷ 帧率 = 时长，此处最易翻车</text>
+  <rect x="400" y="422" width="244" height="44" rx="7" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="412" y="440" font-size="11" font-weight="500" fill="#B91C1C">坑② 命令行 fps 覆盖 Composition</text>
+  <text x="412" y="455" font-size="11" fill="#B91C1C">3407 帧：12fps→283.9s，24fps→142s</text>
+  <line x1="256" y1="480" x2="256" y2="500" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#ah)"/>
+
+  <!-- 第五层：验收 -->
+  <rect x="24" y="502" width="632" height="86" rx="10" fill="#FEF3C7" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="38" y="532" font-size="12.5" font-weight="500" fill="#92400E">验收层</text>
+  <text x="38" y="550" font-size="10.5" fill="#B45309">看，不看日志</text>
+  <rect x="118" y="516" width="268" height="58" rx="7" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.2"/>
+  <text x="130" y="534" font-size="12.5" font-weight="500" fill="#92400E">⑤ ffprobe + 抽帧核对</text>
+  <text x="130" y="551" font-size="11" fill="#78350F">画幅 / 帧率 / 时长 / 音轨 / 字幕</text>
+  <text x="130" y="567" font-size="11" fill="#78350F">文件存在 ≠ 视频正确</text>
+  <rect x="400" y="516" width="244" height="58" rx="7" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="412" y="536" font-size="11" font-weight="500" fill="#B91C1C">坑④ 抽帧要覆盖页末 / 翻页中 / 翻页后</text>
+  <text x="412" y="552" font-size="11" fill="#B91C1C">只看一页的中段，证明不了翻页是对的</text>
+
+  <text x="24" y="614" font-size="11.5" fill="#64748B">当前这版：原生 1080×1920 · 24 fps · 283.9 秒；字幕排版仍待验收，六个 AI 场景图尚未生成。</text>
+</svg>

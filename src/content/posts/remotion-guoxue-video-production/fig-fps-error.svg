@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+  <rect width="680" height="300" fill="#FFFFFF"/>
+
+  <text x="24" y="34" font-size="17" font-weight="500" fill="#0F172A">同样的 3407 帧，帧率一改，时长就少了一半</text>
+  <text x="24" y="56" font-size="11.5" fill="#64748B">视频时长 = 总帧数 ÷ 帧率。帧数没动，分母从 12 变成 24</text>
+
+  <!-- 12fps -->
+  <text x="24" y="100" font-size="12.5" font-weight="500" fill="#14532D">工程 12 fps</text>
+  <text x="24" y="116" font-size="10.5" fill="#15803D">Composition 设定</text>
+  <rect x="140" y="84" width="500" height="36" rx="6" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="154" y="107" font-size="11.5" fill="#14532D">3407 ÷ 12 = 283.9 秒 · 旁白完整</text>
+
+  <!-- 24fps -->
+  <text x="24" y="152" font-size="12.5" font-weight="500" fill="#B91C1C">命令行 24 fps</text>
+  <text x="24" y="168" font-size="10.5" fill="#B91C1C">--fps 参数覆盖</text>
+  <rect x="140" y="136" width="250" height="36" rx="6" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="1.2"/>
+  <text x="152" y="159" font-size="11.5" fill="#B91C1C">3407 ÷ 24 = 142.0 秒</text>
+
+  <!-- 截断参考线 -->
+  <line x1="390" y1="70" x2="390" y2="182" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="399" y="78" font-size="11" fill="#B91C1C">这里之后没有画面了</text>
+
+  <!-- 时长刻度 -->
+  <line x1="140" y1="190" x2="640" y2="190" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="140" y1="186" x2="140" y2="194" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="390" y1="186" x2="390" y2="194" stroke="#CBD5E1" stroke-width="1"/>
+  <line x1="640" y1="186" x2="640" y2="194" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="140" y="206" font-size="10.5" fill="#64748B">0s</text>
+  <text x="378" y="206" font-size="10.5" fill="#64748B">142s</text>
+  <text x="614" y="206" font-size="10.5" fill="#64748B">284s</text>
+
+  <!-- 修法 -->
+  <rect x="24" y="218" width="632" height="62" rx="9" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <text x="38" y="240" font-size="11.5" font-weight="500" fill="#1E3A8A">修法：先按工程帧率 12 fps 渲完整 283.9 秒，再转 24 fps</text>
+  <text x="38" y="258" font-size="11" fill="#1E40AF">用 ffmpeg 复制相邻帧补足，音轨原样接过去，不要重新编码声音</text>
+  <text x="38" y="274" font-size="11" fill="#1E40AF">反过来说：直接改参数「让 12 变 24」，只会把时间轴压缩一半</text>
+</svg>
