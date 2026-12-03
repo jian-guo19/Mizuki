@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" width="680" height="470">
+  <style>
+    text { font-family: 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; }
+  </style>
+  <rect x="0" y="0" width="680" height="470" fill="#ffffff"/>
+
+  <text x="24" y="28" font-size="17" font-weight="500" fill="#0f172a">四期 Redis 视频的批量生产链路</text>
+  <text x="24" y="48" font-size="11" fill="#64748B">红色标记 = 实际返工过的环节，按层归属，不堆在最终渲染上</text>
+
+  <!-- 层1 选题/内容 -->
+  <rect x="16" y="62" width="648" height="88" rx="10" fill="#FFF7ED" stroke="#FED7AA"/>
+  <text x="28" y="82" font-size="12.5" font-weight="500" fill="#92400E">内容层</text>
+  <text x="28" y="100" font-size="11" fill="#92400E">决定讲什么</text>
+  <text x="28" y="116" font-size="11" fill="#92400E">因果链文案</text>
+  <rect x="120" y="76" width="150" height="56" rx="8" fill="#ffffff" stroke="#FED7AA"/>
+  <text x="195" y="99" font-size="12.5" font-weight="500" text-anchor="middle" fill="#92400E">文章 → 12 镜大纲</text>
+  <text x="195" y="117" font-size="11" text-anchor="middle" fill="#92400E">每镜一个「为什么」</text>
+  <rect x="290" y="76" width="150" height="56" rx="8" fill="#ffffff" stroke="#FED7AA"/>
+  <text x="365" y="99" font-size="12.5" font-weight="500" text-anchor="middle" fill="#92400E">旁白 = 现象→原因</text>
+  <text x="365" y="117" font-size="11" text-anchor="middle" fill="#92400E">→机制→结果</text>
+  <rect x="460" y="76" width="184" height="56" rx="8" fill="#FEE2E2" stroke="#B91C1C"/>
+  <text x="552" y="99" font-size="12.5" font-weight="500" text-anchor="middle" fill="#B91C1C">坑① 只讲「是什么」</text>
+  <text x="552" y="117" font-size="11" text-anchor="middle" fill="#B91C1C">听众不知为何这么做</text>
+
+  <!-- 箭头 层1→层2 -->
+  <path d="M 195 150 L 195 166 L 205 166 L 205 182" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="205,182 201,174 209,174" fill="#94A3B8"/>
+  <path d="M 552 150 L 552 182" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="552,182 548,174 556,174" fill="#94A3B8"/>
+
+  <!-- 层2 声音/时间轴 -->
+  <rect x="16" y="184" width="648" height="88" rx="10" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="28" y="204" font-size="12.5" font-weight="500" fill="#1E3A8A">声音层</text>
+  <text x="28" y="222" font-size="11" fill="#1E3A8A">时长唯一真源</text>
+  <text x="28" y="238" font-size="11" fill="#1E3A8A">TTS 实测回填</text>
+  <rect x="120" y="198" width="150" height="56" rx="8" fill="#ffffff" stroke="#BFDBFE"/>
+  <text x="195" y="221" font-size="12.5" font-weight="500" text-anchor="middle" fill="#1E3A8A">edge-tts 配音</text>
+  <text x="195" y="239" font-size="11" text-anchor="middle" fill="#1E3A8A">晓晓女声 · 实测秒数</text>
+  <rect x="290" y="198" width="150" height="56" rx="8" fill="#ffffff" stroke="#BFDBFE"/>
+  <text x="365" y="221" font-size="12.5" font-weight="500" text-anchor="middle" fill="#1E3A8A">BPM 检测 + 踩点</text>
+  <text x="365" y="239" font-size="11" text-anchor="middle" fill="#1E3A8A">转场落点对齐鼓点</text>
+  <rect x="460" y="198" width="184" height="56" rx="8" fill="#FEE2E2" stroke="#B91C1C"/>
+  <text x="552" y="221" font-size="12.5" font-weight="500" text-anchor="middle" fill="#B91C1C">坑② BGM 二次闪避</text>
+  <text x="552" y="239" font-size="11" text-anchor="middle" fill="#B91C1C">误把烘焙过的当母带</text>
+
+  <!-- 箭头 层2→层3 -->
+  <path d="M 195 272 L 195 288 L 205 288 L 205 304" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="205,304 201,296 209,296" fill="#94A3B8"/>
+  <path d="M 552 272 L 552 304" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="552,304 548,296 556,296" fill="#94A3B8"/>
+
+  <!-- 层3 画面层 -->
+  <rect x="16" y="306" width="648" height="88" rx="10" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="28" y="326" font-size="12.5" font-weight="500" fill="#4C1D95">画面层</text>
+  <text x="28" y="344" font-size="11" fill="#4C1D95">React 组件</text>
+  <text x="28" y="360" font-size="11" fill="#4C1D95">逐帧纯函数</text>
+  <rect x="120" y="320" width="150" height="56" rx="8" fill="#ffffff" stroke="#DDD6FE"/>
+  <text x="195" y="343" font-size="12.5" font-weight="500" text-anchor="middle" fill="#4C1D95">HUD 线框主体</text>
+  <text x="195" y="361" font-size="11" text-anchor="middle" fill="#4C1D95">8 通用 + 8 专用</text>
+  <rect x="290" y="320" width="150" height="56" rx="8" fill="#ffffff" stroke="#DDD6FE"/>
+  <text x="365" y="343" font-size="12.5" font-weight="500" text-anchor="middle" fill="#4C1D95">字幕自适应</text>
+  <text x="365" y="361" font-size="11" text-anchor="middle" fill="#4C1D95">字数多则缩字号</text>
+  <rect x="460" y="320" width="184" height="56" rx="8" fill="#FEE2E2" stroke="#B91C1C"/>
+  <text x="552" y="343" font-size="12.5" font-weight="500" text-anchor="middle" fill="#B91C1C">坑③ 主体文字串场</text>
+  <text x="552" y="361" font-size="11" text-anchor="middle" fill="#B91C1C">画面讲主从·旁白讲别处</text>
+
+  <!-- 箭头 层3→层4 -->
+  <path d="M 195 394 L 195 410 L 205 410 L 205 426" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="205,426 201,418 209,418" fill="#94A3B8"/>
+  <path d="M 552 394 L 552 426" fill="none" stroke="#94A3B8" stroke-width="1.5"/>
+  <polygon points="552,426 548,418 556,418" fill="#94A3B8"/>
+
+  <!-- 层4 验收/交付 -->
+  <rect x="16" y="428" width="648" height="34" rx="10" fill="#F0FDF4" stroke="#BBF7D0"/>
+  <text x="28" y="449" font-size="12.5" font-weight="500" fill="#14532D">验收层</text>
+  <text x="120" y="449" font-size="11" fill="#14532D">抽帧看字形/遮挡/文字串场 · ffprobe 核时长 · loudnorm 核响度 · 封面 art 分支匹配主题</text>
+</svg>
