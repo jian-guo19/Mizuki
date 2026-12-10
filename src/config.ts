@@ -283,6 +283,11 @@ export const navBarConfig: NavBarConfig = {
 			url: "/recommend/",
 			icon: "material-symbols:recommend",
 		},
+		{
+			name: "AI Agent",
+			url: "/chat/",
+			icon: "material-symbols:smart-toy",
+		},
 		// 支持自定义导航栏链接，支持多级菜单
 		{
 			name: "Links",

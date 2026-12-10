@@ -1,0 +1,279 @@
+---
+import { PageHeader } from "@components/features/page-header";
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+
+const title = "AI Agent";
+const subtitle = "部署在博客上的 AI Agent · Function Calling 工具调用循环 + SSE 流式输出";
+---
+
+<MainGridLayout title={title} description={subtitle}>
+	<script>
+		import("../scripts/right-sidebar-layout.js");
+	</script>
+
+	<div
+		class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32"
+	>
+		<div class="card-base z-10 px-6 sm:px-9 py-6 relative w-full">
+			<PageHeader title={title} subtitle={subtitle} />
+
+			<!-- 模式徽标：由 JS 根据首条响应更新 -->
+			<div class="mb-4 flex items-center gap-2 text-sm">
+				<span
+					id="chat-mode-badge"
+					class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 bg-black/5 dark:bg-white/10 text-black/60 dark:text-white/60"
+				>
+					<span class="w-2 h-2 rounded-full bg-neutral-400"></span>
+					<span id="chat-mode-text">连接中…</span>
+				</span>
+				<span class="text-black/35 dark:text-white/35 text-xs">
+					Node 风格 Agent 循环移植于 Cloudflare Pages Function
+				</span>
+			</div>
+
+			<!-- 消息区 -->
+			<div
+				id="chat-messages"
+				class="flex flex-col gap-3 min-h-[320px] max-h-[60vh] overflow-y-auto mb-4 pr-1"
+			></div>
+
+			<!-- 输入区 -->
+			<div class="flex gap-2">
+				<input
+					id="chat-input"
+					type="text"
+					maxlength="2000"
+					placeholder="问点什么，比如「现在几点了」或「23*23*7919 等于多少」"
+					class="flex-1 rounded-lg px-4 py-2.5 bg-black/[0.05] dark:bg-white/[0.08] text-black/80 dark:text-white/80 placeholder:text-black/30 dark:placeholder:text-white/30 outline-none focus:ring-2 focus:ring-[var(--primary)] text-sm"
+				/>
+				<button
+					id="chat-send"
+					class="rounded-lg px-5 py-2.5 text-sm font-medium text-white bg-[var(--primary)] hover:opacity-85 active:scale-[0.98] transition disabled:opacity-40 disabled:cursor-not-allowed"
+				>
+					发送
+				</button>
+			</div>
+
+			<p class="mt-3 text-xs text-black/35 dark:text-white/35">
+				演示模式下回复为预置文案的流式播放；配置模型密钥后支持真实对话与工具调用。消息仅在本次请求中转发，不做持久化存储。
+			</p>
+		</div>
+	</div>
+</MainGridLayout>
+
+<style>
+	/* 气泡布局：用户右对齐，Agent 左对齐 */
+	#chat-messages .chat-row {
+		display: flex;
+	}
+	#chat-messages .chat-row.user {
+		flex-direction: row-reverse;
+	}
+	#chat-messages .chat-bubble {
+		max-width: 85%;
+		padding: 10px 14px;
+		border-radius: 14px;
+		font-size: 0.925rem;
+		line-height: 1.7;
+		white-space: pre-wrap;
+		word-break: break-word;
+	}
+	#chat-messages .chat-row.user .chat-bubble {
+		background: #2b4a78;
+		color: #fff;
+		border-bottom-right-radius: 4px;
+	}
+	#chat-messages .chat-row.ai .chat-bubble {
+		background: rgba(0, 0, 0, 0.05);
+		color: rgba(0, 0, 0, 0.8);
+		border-bottom-left-radius: 4px;
+	}
+	:global(.dark) #chat-messages .chat-row.ai .chat-bubble {
+		background: rgba(255, 255, 255, 0.08);
+		color: rgba(255, 255, 255, 0.85);
+	}
+	#chat-messages .chat-role {
+		font-size: 0.7rem;
+		color: rgba(0, 0, 0, 0.35);
+		margin-bottom: 2px;
+		padding: 0 4px;
+	}
+	:global(.dark) #chat-messages .chat-role {
+		color: rgba(255, 255, 255, 0.35);
+	}
+	#chat-messages .chat-tool {
+		font-size: 0.72rem;
+		color: #4c1d95;
+		background: #f5f3ff;
+		border: 1px solid #ddd6fe;
+		border-radius: 8px;
+		padding: 4px 10px;
+		margin: 2px 0;
+		font-family: ui-monospace, monospace;
+	}
+	:global(.dark) #chat-messages .chat-tool {
+		color: #ddd6fe;
+		background: rgba(76, 29, 149, 0.25);
+		border-color: rgba(221, 214, 254, 0.3);
+	}
+</style>
+
+<script>
+	const listEl = document.getElementById("chat-messages");
+	const inputEl = document.getElementById("chat-input");
+	const sendBtn = document.getElementById("chat-send");
+	const modeText = document.getElementById("chat-mode-text");
+	const modeBadge = document.getElementById("chat-mode-badge");
+
+	let messages = [];
+	let busy = false;
+
+	function setMode(text, color) {
+		if (modeText) modeText.textContent = text;
+		const dot = modeBadge && modeBadge.querySelector("span");
+		if (dot) dot.style.background = color;
+	}
+
+	// 简单渲染：**粗体** + 保留换行
+	function renderText(text) {
+		const parts = text.split(/\*\*(.+?)\*\*/g);
+		const frag = document.createDocumentFragment();
+		parts.forEach((part, i) => {
+			if (!part) return;
+			if (i % 2 === 1) {
+				const b = document.createElement("strong");
+				b.textContent = part;
+				frag.appendChild(b);
+			} else {
+				frag.appendChild(document.createTextNode(part));
+			}
+		});
+		return frag;
+	}
+
+	function addMessage(role, content) {
+		const row = document.createElement("div");
+		row.className = "chat-row " + (role === "user" ? "user" : "ai");
+		const col = document.createElement("div");
+		col.style.maxWidth = "85%";
+		const roleEl = document.createElement("div");
+		roleEl.className = "chat-role";
+		roleEl.textContent = role === "user" ? "我" : "Agent";
+		const bubble = document.createElement("div");
+		bubble.className = "chat-bubble";
+		bubble.appendChild(renderText(content || ""));
+		col.appendChild(roleEl);
+		col.appendChild(bubble);
+		row.appendChild(col);
+		listEl.appendChild(row);
+		listEl.scrollTop = listEl.scrollHeight;
+		return bubble;
+	}
+
+	function addToolNote(name, result) {
+		const el = document.createElement("div");
+		el.className = "chat-tool";
+		el.textContent = "⚙ 工具调用 " + name + " → " + result;
+		listEl.appendChild(el);
+		listEl.scrollTop = listEl.scrollHeight;
+	}
+
+	function scrollBottom() {
+		listEl.scrollTop = listEl.scrollHeight;
+	}
+
+	async function send() {
+		const text = (inputEl.value || "").trim();
+		if (!text || busy) return;
+		busy = true;
+		sendBtn.disabled = true;
+		inputEl.value = "";
+
+		messages.push({ role: "user", content: text });
+		addMessage("user", text);
+
+		// 占位：空 assistant 消息（快照在占位之前，不把空消息发给后端）
+		const history = [...messages];
+		const bubble = addMessage("assistant", "");
+		bubble.textContent = "思考中…";
+
+		try {
+			const resp = await fetch("/api/chat/stream", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({ messages: history }),
+			});
+			if (!resp.ok || !resp.body) {
+				const detail = await resp.text().catch(() => "");
+				throw new Error("接口异常 " + resp.status + (detail ? "：" + detail.slice(0, 120) : ""));
+			}
+
+			const decoder = new TextDecoder();
+			let buffer = "";
+			let acc = "";
+			let firstDelta = true;
+
+			const reader = resp.body.getReader();
+			for (;;) {
+				const { done, value } = await reader.read();
+				if (done) break;
+				buffer += decoder.decode(value, { stream: true }); // 保留解码器状态，避免汉字被切断
+				let sep;
+				while ((sep = buffer.indexOf("\n\n")) !== -1) {
+					const rawEvent = buffer.slice(0, sep);
+					buffer = buffer.slice(sep + 2);
+					for (const line of rawEvent.split("\n")) {
+						if (!line.startsWith("data:")) continue;
+						let evt;
+						try {
+							evt = JSON.parse(line.slice(5).trim());
+						} catch {
+							continue;
+						}
+						if (evt.type === "delta") {
+							if (firstDelta) {
+								acc = "";
+								firstDelta = false;
+								if (evt.mock) setMode("演示模式（未配置模型密钥）", "#f59e0b");
+								else setMode("真实模型在线", "#22c55e");
+							}
+							acc += evt.text;
+							bubble.textContent = "";
+							bubble.appendChild(renderText(acc)); // 每次整段重绘，粗体截断不破样式
+							scrollBottom();
+						} else if (evt.type === "tool") {
+							addToolNote(evt.name, evt.result);
+						} else if (evt.type === "error") {
+							acc += (acc ? "\n\n" : "") + "⚠ " + (evt.message || "服务异常");
+							bubble.textContent = "";
+							bubble.appendChild(renderText(acc));
+							scrollBottom();
+						}
+						// done：流关闭即结束，无需处理
+					}
+				}
+			}
+			if (!acc.trim() && !bubble.querySelector("strong")) {
+				bubble.textContent = "（没有收到内容）";
+			}
+			// 写入对话历史（供后续轮次上下文）
+			messages.push({ role: "assistant", content: acc });
+		} catch (e) {
+			bubble.textContent = "⚠ " + String((e && e.message) || e);
+		} finally {
+			busy = false;
+			sendBtn.disabled = false;
+			inputEl.focus();
+		}
+	}
+
+	sendBtn.addEventListener("click", send);
+	inputEl.addEventListener("keydown", (e) => {
+		if (e.key === "Enter" && !e.isComposing) send();
+	});
+
+	// 开场白
+	addMessage("assistant", "你好，欢迎来我的 AI Agent 页面 👋\n\n试试问我：**现在几点了**，或者让我算 **(1234 * 5678) / 2**。");
+	setMode("就绪", "#94a3b8");
+	inputEl.focus();
+</script>
