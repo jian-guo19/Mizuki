@@ -146,11 +146,19 @@ function runTool(name, argsJson) {
 }
 
 // ---------- 上游流式调用（OpenAI 兼容 /chat/completions, stream:true） ----------
+// 兼容两种配置习惯：LLM_BASE_URL 填 base（如 https://中转站域名/v1）
+// 或填完整接口地址（如 https://中转站域名/v1/chat/completions）都能正确拼出最终端点
+function resolveEndpoint(env) {
+	let base = String(env.LLM_BASE_URL || DEFAULT_BASE_URL).trim().replace(/\/+$/, "");
+	if (base.endsWith("/chat/completions")) base = base.slice(0, -"/chat/completions".length);
+	return `${base}/chat/completions`;
+}
+
 async function* callLLMStream(messages, withTools, env) {
 	const body = { model: env.LLM_MODEL || "deepseek-chat", messages, stream: true };
 	if (withTools) body.tools = TOOLS;
 
-	const resp = await fetch(`${env.LLM_BASE_URL || DEFAULT_BASE_URL}/chat/completions`, {
+	const resp = await fetch(resolveEndpoint(env), {
 		method: "POST",
 		headers: {
 			"Content-Type": "application/json",
